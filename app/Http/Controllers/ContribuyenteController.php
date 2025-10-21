@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
+use App\Helpers\StringHelper;
 
 class ContribuyenteController extends Controller
 {
@@ -30,9 +31,9 @@ class ContribuyenteController extends Controller
     public function GuardarContribuyente() {
         $datos = json_decode($_POST['data']);
         try {
-            // Verificar si ya existe un tercero con la misma identificación
-            $tercero = Contribuyente::where('documento', $datos->documento)->first();
-            if ($tercero) {
+            // Verificar si ya existe un contribuyente con la misma identificación
+            $contribuyente = Contribuyente::where('documento', $datos->documento)->first();
+            if ($contribuyente) {
                 $mensaje = [
                     "Titulo" => "Error", 
                     "Respuesta" => "La identificación proporcionada ya existe.", 
@@ -49,18 +50,21 @@ class ContribuyenteController extends Controller
                 ];
                 return json_encode($mensaje);
             }
-            // Crear nuevo tercero
-            $tercero = new Contribuyente();
-            $tercero->tipo_documento = $datos->tipo_documento;
-            $tercero->documento = $datos->documento;
-            $tercero->nombres = $datos->nombres;
-            $tercero->apellidos = $datos->apellidos;
-            $tercero->telefono = $datos->telefono;
-            $tercero->celular = $datos->celular;
-            $tercero->email = $datos->email;
-            $tercero->direccion = $datos->direccion;
-            $tercero->save();
+            // Crear nuevo contribuyente
+            $contribuyente = new Contribuyente();
+            $contribuyente->tipo_documento = $datos->tipo_documento;
+            $contribuyente->documento = $datos->documento;
+            $contribuyente->nombres = $datos->nombres;
+            $contribuyente->apellidos = $datos->apellidos;
+            $contribuyente->telefono = $datos->telefono;
+            $contribuyente->celular = $datos->celular;
+            $contribuyente->email = $datos->email;
+            $contribuyente->direccion = $datos->direccion;
+            $contribuyente->save();
             
+            $cadena = $contribuyente->nombres . $contribuyente->apellidos;
+            $resultado = StringHelper::contarLetras($cadena);
+            session()->flash('frecuencia_letras', $resultado);
             $mensaje = [
                 "Titulo" => "Éxito", 
                 "Respuesta" => "Se guardó de manera correcta.", 
@@ -102,16 +106,20 @@ class ContribuyenteController extends Controller
     public function ActualizarContribuyente() {
         $datos = json_decode($_POST['data']);
         try {
-            $tercero = Contribuyente::find($datos->id);
-            $tercero->tipo_documento = $datos->tipo_documento;
-            $tercero->documento = $datos->documento;
-            $tercero->nombres = $datos->nombres;
-            $tercero->apellidos = $datos->apellidos;
-            $tercero->telefono = $datos->telefono;
-            $tercero->celular = $datos->celular;
-            $tercero->email = $datos->email;
-            $tercero->direccion = $datos->direccion;
-            $tercero->save();
+            $contribuyente = Contribuyente::find($datos->id);
+            $contribuyente->tipo_documento = $datos->tipo_documento;
+            $contribuyente->documento = $datos->documento;
+            $contribuyente->nombres = $datos->nombres;
+            $contribuyente->apellidos = $datos->apellidos;
+            $contribuyente->telefono = $datos->telefono;
+            $contribuyente->celular = $datos->celular;
+            $contribuyente->email = $datos->email;
+            $contribuyente->direccion = $datos->direccion;
+            $contribuyente->save();
+
+            $cadena = $contribuyente->nombres . $contribuyente->apellidos;
+            $resultado = StringHelper::contarLetras($cadena);
+            session()->flash('frecuencia_letras', $resultado);
             $mensaje = ["Titulo" => "Éxito", "Respuesta" => "Se guardó de manera correcta.", "Tipo" => "success"];
         } catch (\Exception $e) {
             $mensaje = ["Titulo" => "Error", "Respuesta" => "Algo salió mal, contacte con el administrador del sistema.", "Tipo" => "error"];

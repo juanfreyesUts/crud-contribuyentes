@@ -43,8 +43,8 @@ Vue.component("comp-modal-contribuyentes", {
       }, 100);
     },
     Crear() {
-      var tipo_documento = $("#sel_tipo_documento").val();
-      if (tipo_documento == "" || tipo_documento == undefined) {
+      let tipo_documento = $("#sel_tipo_documento").val();
+      if (tipo_documento == "0" || tipo_documento == undefined) {
         Swal.fire({
           icon: "warning",
           title: "Alerta",
@@ -65,6 +65,30 @@ Vue.component("comp-modal-contribuyentes", {
         });
         return false;
       }
+      if (
+        this.registro.nombres == "" ||
+        this.registro.nombres == undefined
+      ) {
+        Swal.fire({
+          icon: "warning",
+          title: "Alerta",
+          text: "Por favor ingrese nombres",
+          timer: 1500,
+        });
+        return false;
+      }
+      if (
+        this.registro.apellidos == "" ||
+        this.registro.apellidos == undefined
+      ) {
+        Swal.fire({
+          icon: "warning",
+          title: "Alerta",
+          text: "Por favor ingrese apellidos",
+          timer: 1500,
+        });
+        return false;
+      }
       if (this.registro.email == "" || this.registro.email == undefined) {
         Swal.fire({
           icon: "warning",
@@ -74,6 +98,43 @@ Vue.component("comp-modal-contribuyentes", {
         });
         return false;
       }
+      if (
+        this.registro.telefono == "" ||
+        this.registro.telefono == undefined
+      ) {
+        Swal.fire({
+          icon: "warning",
+          title: "Alerta",
+          text: "Por favor ingrese teléfono",
+          timer: 1500,
+        });
+        return false;
+      }
+      if (
+        this.registro.celular == "" ||
+        this.registro.celular == undefined
+      ) {
+        Swal.fire({
+          icon: "warning",
+          title: "Alerta",
+          text: "Por favor ingrese celular",
+          timer: 1500,
+        });
+        return false;
+      }
+      if (
+        this.registro.direccion == "" ||
+        this.registro.direccion == undefined
+      ) {
+        Swal.fire({
+          icon: "warning",
+          title: "Alerta",
+          text: "Por favor ingrese dirección",
+          timer: 1500,
+        });
+        return false;
+      }
+      
       this.registro.tipo_documento = tipo_documento;
       vue_global.ajax_peticion("GuardarContribuyente", this.registro, [
         (respuesta) => {
@@ -186,11 +247,8 @@ Vue.component("comp-modal-contribuyentes", {
         })
         .then((result) => {
           if (result.isConfirmed) {
-            var tipo_documento = $("#sel_tipo_documento").val();
-            if (
-              tipo_documento == "" ||
-              tipo_documento == undefined
-            ) {
+            let tipo_documento = $("#sel_tipo_documento").val();
+            if (tipo_documento == "0" || tipo_documento == undefined) {
               Swal.fire({
                 icon: "warning",
                 title: "Alerta",
@@ -211,11 +269,71 @@ Vue.component("comp-modal-contribuyentes", {
               });
               return false;
             }
+            if (
+              this.registro.nombres == "" ||
+              this.registro.nombres == undefined
+            ) {
+              Swal.fire({
+                icon: "warning",
+                title: "Alerta",
+                text: "Por favor ingrese nombres",
+                timer: 1500,
+              });
+              return false;
+            }
+            if (
+              this.registro.apellidos == "" ||
+              this.registro.apellidos == undefined
+            ) {
+              Swal.fire({
+                icon: "warning",
+                title: "Alerta",
+                text: "Por favor ingrese apellidos",
+                timer: 1500,
+              });
+              return false;
+            }
             if (this.registro.email == "" || this.registro.email == undefined) {
               Swal.fire({
                 icon: "warning",
                 title: "Alerta",
                 text: "Por favor ingrese email",
+                timer: 1500,
+              });
+              return false;
+            }
+            if (
+              this.registro.telefono == "" ||
+              this.registro.telefono == undefined
+            ) {
+              Swal.fire({
+                icon: "warning",
+                title: "Alerta",
+                text: "Por favor ingrese teléfono",
+                timer: 1500,
+              });
+              return false;
+            }
+            if (
+              this.registro.celular == "" ||
+              this.registro.celular == undefined
+            ) {
+              Swal.fire({
+                icon: "warning",
+                title: "Alerta",
+                text: "Por favor ingrese celular",
+                timer: 1500,
+              });
+              return false;
+            }
+            if (
+              this.registro.direccion == "" ||
+              this.registro.direccion == undefined
+            ) {
+              Swal.fire({
+                icon: "warning",
+                title: "Alerta",
+                text: "Por favor ingrese dirección",
                 timer: 1500,
               });
               return false;

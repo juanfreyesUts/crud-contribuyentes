@@ -9,7 +9,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
 
 class LoginController extends Controller
 {
@@ -28,7 +27,7 @@ class LoginController extends Controller
     protected function authenticated(Request $request, $user)
     {
         // roles admin y superadmin
-        if ($user->hasRole('admin') || $user->hasRole('superadmin')) {
+        if ($user->hasRole('Admin') || $user->hasRole('Super Usuario')) {
             return redirect()->route('/');
         }
     }

@@ -86,3 +86,22 @@
     <script src="js/global.js"></script>
     <script src="js/contribuyentes/contribuyentes.js"></script>
 @stop
+{{-- @if(session('frecuencia_letras'))
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        let resultado = @json(session('frecuencia_letras'));
+        let mensaje = "";
+
+        for (let letra in resultado) {
+            mensaje += `${letra}: ${resultado[letra]}<br>`;
+        }
+
+        Swal.fire({
+            title: 'Frecuencia de Letras',
+            html: mensaje,
+            icon: 'info',
+            confirmButtonText: 'Cerrar'
+        });
+    });
+</script>
+@endif --}}
